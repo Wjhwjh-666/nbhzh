@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 手机自适应 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王珺珩｜个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            /* 流动渐变背景 */
+            background: linear-gradient(-45deg, #84fab0, #8fd3f4, #f6d365, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBg 10s ease infinite;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", sans-serif;
+            transition: 0.4s all ease;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        /* 深色模式样式 */
+        body.dark {
+            background: linear-gradient(-45deg, #1a2940, #264653, #203a43, #0f2027);
+            background-size: 400% 400%;
+            color: #f1f1f1;
+        }
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        /* 打字机文字动画 */
+        .type-text {
+            font-size: 22px;
+            margin-bottom: 30px;
+            min-height: 30px;
+        }
+        .type-text::after {
+            content: "";
+            border-right: 3px solid #333;
+            animation: blink 0.7s infinite;
+        }
+        body.dark .type-text::after {
+            border-color: #fff;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        /* 头像悬浮放大效果 */
+        .avatar {
+            width: 340px;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+            transition: transform 0.35s ease;
+        }
+        .avatar:hover {
+            transform: scale(1.06);
+        }
+        .time-box {
+            margin: 32px 0;
+            font-size: 18px;
+        }
+        /* 深色浅色切换按钮 */
+        .switch-btn {
+            padding: 10px 26px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(6px);
+            margin-bottom: 40px;
+        }
+        body.dark .switch-btn {
+            background: rgba(0,0,0,0.35);
+            color: #fff;
+        }
+        footer {
+            margin-top: 60px;
+            font-size: 15px;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="switch-btn" id="modeBtn">切换深色模式</button>
+
+        <h1>本网站作者王珺珩</h1>
+        <div class="type-text" id="typing"></div>
+
+        <img src="app.jpg" alt="配图"
+                                       width="260px"
+                                       height="">
+
+        <div class="time-box">
+            当前时间：<span id="nowTime"></span>
+        </div>
+
+        <footer>
+            © 2026 王珺珩 个人主页 · Powered by GitHub Pages
+        </footer>
+    </div>
+
+    <script>
+        // 1. 打字机效果
+        const words = ["你好呀，这里是我的个人主页✨", "小老弟，欢迎来访～"];
+        let wordIdx = 0, charIdx = 0, isDel = false;
+        const typingDom = document.getElementById("typing");
+        function typeWrite() {
+            const currWord = words[wordIdx];
+            if (!isDel) {
+                typingDom.innerText = currWord.substring(0, charIdx++);
+                if(charIdx > currWord.length){
+                    isDel = true;
+                    setTimeout(typeWrite, 1600);
+                    return;
+                }
+            }else{
+                typingDom.innerText = currWord.substring(0, charIdx--);
+                if(charIdx <= 0){
+                    isDel = false;
+                    wordIdx = (wordIdx + 1) % words.length;
+                }
+            }
+            setTimeout(typeWrite, isDel ? 60 : 110);
+        }
+        typeWrite();
+
+        // 2. 实时北京时间
+        function updateTime(){
+            const now = new Date();
+            document.getElementById("nowTime").innerText = now.toLocaleString("zh-CN");
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 3. 深浅色模式切换
+        const bodyDom = document.body;
+        const btn = document.getElementById("modeBtn");
+        btn.onclick = ()=>{
+            bodyDom.classList.toggle("dark");
+            btn.innerText = bodyDom.classList.contains("dark") ? "切换浅色模式" : "切换深色模式";
+        }
+    </script>
+</body>
+</html>
